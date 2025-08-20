@@ -10,7 +10,7 @@ import {
   CarouselPrevious,
 } from '@/components/ui/carousel';
 import { useEffect, useState } from 'react';
-import Autoplay from "embla-carousel-autoplay";
+import Autoplay from 'embla-carousel-autoplay';
 
 const heroImages = [
   { src: 'https://placehold.co/1600x900.png', alt: 'Portrait de Babou Paulin BAMOUNI', hint: 'portrait man' },
