@@ -1,7 +1,6 @@
 'use client';
 
 import Image from 'next/image';
-import { Card, CardContent } from '@/components/ui/card';
 import {
   Carousel,
   CarouselContent,
@@ -51,7 +50,7 @@ export default function HeroSection() {
                   priority={index === 0}
                   data-ai-hint={image.hint}
                 />
-                <div className="absolute inset-0 bg-black/50" />
+                <div className="absolute inset-0 bg-black/60" />
               </div>
             </CarouselItem>
           ))}
@@ -62,11 +61,11 @@ export default function HeroSection() {
       <div className="absolute inset-0 flex items-center justify-center">
         <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
           <div className={isMounted ? 'opacity-100' : 'opacity-0'}>
-            <h1 className="font-headline text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight animate-fade-in-up" style={{animationDelay: '0.2s'}}>
-              Babou Paulin BAMOUNI
-            </h1>
-            <p className="mt-4 max-w-3xl mx-auto font-body text-lg md:text-xl lg:text-2xl text-white/90 animate-fade-in-up" style={{animationDelay: '0.6s'}}>
-              Une Vie de Combat, Un Héritage d'Espoir
+            <blockquote className="font-headline text-3xl md:text-5xl lg:text-6xl font-bold tracking-tight animate-fade-in-up" style={{animationDelay: '0.2s'}}>
+              « Cette liberté de presse, sans laquelle aucun développement n’est possible... C’est bien une pareille liberté de presse qu’il nous faut en Afrique »
+            </blockquote>
+            <p className="mt-6 max-w-3xl mx-auto font-body text-lg md:text-xl text-white/90 animate-fade-in-up" style={{animationDelay: '0.6s'}}>
+              - Babou Paulin BAMOUNI
             </p>
           </div>
         </div>

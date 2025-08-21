@@ -9,10 +9,12 @@ import { cn } from '@/lib/utils';
 
 const navItems = [
   { href: '#accueil', label: 'Accueil' },
+  { href: '#apropos', label: 'La Fondation' },
   { href: '#biographie', label: 'Biographie' },
+  { href: '#projet', label: 'Notre Projet' },
   { href: '#galerie', label: 'Galerie' },
-  { href: '#articles', label: 'Articles' },
-  { href: '#hommages', label: 'Hommages' },
+  { href: '#articles', label: 'Actualités' },
+  { href: '#hommages', label: 'Livre d\'Or' },
 ];
 
 export default function Header() {
@@ -24,7 +26,7 @@ export default function Header() {
         <Link href="#accueil" className="flex items-center space-x-2">
           <span className="font-headline text-2xl font-bold text-primary">Mémoire Vivante</span>
         </Link>
-        <nav className="hidden md:flex">
+        <nav className="hidden lg:flex">
           <ul className="flex items-center space-x-6 text-sm font-medium">
             {navItems.map((item) => (
               <li key={item.href}>
@@ -38,7 +40,7 @@ export default function Header() {
             ))}
           </ul>
         </nav>
-        <div className="md:hidden">
+        <div className="lg:hidden">
           <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon">

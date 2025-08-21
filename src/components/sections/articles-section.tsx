@@ -7,12 +7,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Button } from '@/components/ui/button';
 
 const articles = [
-  { id: 1, title: 'L\'Héritage Politique de Bamouni', date: '2024-05-20', image: 'https://placehold.co/600x400.png', hint: 'political analysis' },
-  { id: 2, title: 'Commémoration Annuelle', date: '2024-03-15', image: 'https://placehold.co/600x400.png', hint: 'memorial event' },
-  { id: 3, title: 'Analyse de ses écrits', date: '2023-12-01', image: 'https://placehold.co/600x400.png', hint: 'books analysis' },
-  { id: 4, title: 'Influence sur la jeunesse', date: '2024-01-10', image: 'https://placehold.co/600x400.png', hint: 'youth inspiration' },
-  { id: 5, title: 'Le leader syndical', date: '2023-11-05', image: 'https://placehold.co/600x400.png', hint: 'protest rally' },
-  { id: 6, title: 'Une vision pour l\'Afrique', date: '2024-04-22', image: 'https://placehold.co/600x400.png', hint: 'african map' },
+  { id: 1, title: 'Décoration à titre posthume', date: '2024-12-19', image: 'https://placehold.co/600x400.png', hint: 'medal of honor', description: 'Le Jeudi 19 décembre 2024 Babou Paulin BAMOUNI a été décoré au nom du Président du Faso a titre posthume de la médaille de Chevalier de l’Ordre de l’Etalon.' },
+  { id: 2, title: 'Inauguration du Mausolée Thomas SANKARA', date: '2025-05-17', image: 'https://placehold.co/600x400.png', hint: 'memorial monument', description: 'La Présidente a assisté Le Samedi 17 mai 2025 à Ouagadougou au sein du Mémorial Thomas SANKARA, à la cérémonie officielle de l’inauguration du Mausolée Thomas SANKARA et de ses 12 Compagnons.' },
+  { id: 3, title: 'Baptême de l\'Avenue Babou Paulin BAMOUNI', date: '2025-05-21', image: 'https://placehold.co/600x400.png', hint: 'street sign ceremony', description: 'Le Mercredi 21 mai 2025 à Ouagadougou est baptisée l’Avenue Babou Paulin BAMOUNI, située dans l’arrondissement n°5 du secteur 23.' },
+  { id: 4, title: 'Message de Céline Bagnipia BAMOUNI', date: '2025-05-21', image: 'https://placehold.co/600x400.png', hint: 'woman speaking', description: "Discours à la cérémonie de baptême de l’Avenue Babou Paulin BAMOUNI, un hommage vibrant à son père et à son héritage." },
 ];
 
 export default function ArticlesSection() {
@@ -37,9 +35,9 @@ export default function ArticlesSection() {
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="md:flex md:items-center md:justify-between mb-16">
           <div className="text-center md:text-left mb-8 md:mb-0">
-            <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary">Articles & Événements</h2>
+            <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary">Actualités & Événements</h2>
             <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-              Ressources et analyses sur sa vie et son œuvre.
+              Suivez les dernières actualités et les événements marquants de la fondation.
             </p>
           </div>
           <div className="flex justify-center">
@@ -71,6 +69,7 @@ export default function ArticlesSection() {
               <CardHeader className="flex-grow">
                 <CardDescription className="text-accent font-semibold">{formatDate(article.date)}</CardDescription>
                 <CardTitle className="font-headline text-xl text-primary mt-2">{article.title}</CardTitle>
+                 <p className="mt-2 text-sm text-muted-foreground">{article.description}</p>
               </CardHeader>
               <CardContent>
                 <Button variant="link" className="p-0 text-primary hover:text-accent">

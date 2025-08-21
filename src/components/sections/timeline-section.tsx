@@ -3,13 +3,14 @@
 import { useEffect, useRef } from 'react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
+import { Button } from '../ui/button';
 
 const timelineEvents = [
   {
-    date: '1954',
-    title: 'Naissance à Koudougou',
-    description: 'Babou Paulin Bamouni voit le jour dans une famille modeste, marquant le début d\'un parcours exceptionnel.',
-    icon: 'Baby',
+    date: '1957',
+    title: 'Début de la scolarité',
+    description: 'Inscrit à l’école primaire de la mission catholique de Réo contre l’avis de son grand-père paternel, puis à l’école primaire Saint Vincent de Paul de Bobo-Dioulasso.',
+    icon: 'School',
   },
   {
     date: '1975',
@@ -20,7 +21,7 @@ const timelineEvents = [
   {
     date: '1983',
     title: 'Révolution d\'Août',
-    description: 'Un acteur clé de la révolution, il contribue à la mise en place de nouvelles structures politiques et sociales.',
+    description: 'Un acteur clé de la révolution, il contribue à la mise en place de nouvelles structures politiques et sociales aux côtés du Président Thomas SANKARA.',
     icon: 'Megaphone',
   },
   {
@@ -44,9 +45,9 @@ const timelineEvents = [
 ];
 
 const icons: { [key: string]: React.ElementType } = {
-  Baby: (props) => (
+  School: (props) => (
     <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M9 12h.01" /><path d="M15 12h.01" /><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5" /><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.8.7 5.3 1.8Z" />
+      <path d="M14 22v-4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v4" /><path d="M18 10.5V16" /><path d="M6 10.5V16" /><path d="M2 16h20" /><path d="M18 6a4 4 0 0 0-4-4h-4a4 4 0 0 0-4 4" /><path d="M10 2v4" /><path d="M14 2v4" /><path d="M4 10.5h16" />
     </svg>
   ),
   Fist: (props) => (
@@ -90,7 +91,7 @@ export default function TimelineSection() {
           }
         });
       },
-      { threshold: 0.2 }
+      { threshold: 0.1 }
     );
 
     itemsRef.current.forEach((item) => {
@@ -109,7 +110,7 @@ export default function TimelineSection() {
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary">Biographie</h2>
-          <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">Les moments clés d'une vie de dévouement.</p>
+           <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">Fils de paysans, Babou Paulin BAMOUNI s’est élevé au-dessus de son milieu d'origine à force d’abnégation et de courage.</p>
         </div>
 
         <div className="relative">
@@ -153,6 +154,9 @@ export default function TimelineSection() {
               );
             })}
           </div>
+        </div>
+        <div className="text-center mt-16">
+            <Button size="lg" className="bg-primary hover:bg-primary/90">En savoir plus sur sa vie</Button>
         </div>
       </div>
     </section>
