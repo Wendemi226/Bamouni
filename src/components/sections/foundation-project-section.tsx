@@ -2,6 +2,8 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Check } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { cn } from "@/lib/utils";
 
 const projectGoals = [
     "Susciter des vocations en journalisme, auprès de la jeune génération et des étudiants.",
@@ -14,11 +16,42 @@ const projectGoals = [
 ];
 
 export default function FoundationProjectSection() {
+    const [isVisible, setIsVisible] = useState(false);
+    const sectionRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    setIsVisible(true);
+                    observer.unobserve(entry.target);
+                }
+            },
+            {
+                threshold: 0.1,
+            }
+        );
+
+        if (sectionRef.current) {
+            observer.observe(sectionRef.current);
+        }
+
+        return () => {
+            if (sectionRef.current) {
+                observer.unobserve(sectionRef.current);
+            }
+        };
+    }, []);
+
     return (
-        <section id="projet" className="py-20 sm:py-32 bg-background">
+        <section
+            id="projet"
+            ref={sectionRef}
+            className={cn("py-20 sm:py-32 bg-background transition-opacity duration-1000 ease-in", isVisible ? "opacity-100" : "opacity-0")}
+        >
             <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-                    <div className="order-2 lg:order-1">
+                    <div className={cn("order-2 lg:order-1 transition-all duration-1000 ease-in-out delay-300", isVisible ? "translate-x-0 opacity-100" : "-translate-x-10 opacity-0")}>
                         <Card className="shadow-xl">
                             <CardHeader>
                                 <CardTitle className="font-headline text-2xl text-primary">Les Piliers de Notre Action</CardTitle>
@@ -35,7 +68,7 @@ export default function FoundationProjectSection() {
                             </CardContent>
                         </Card>
                     </div>
-                     <div className="order-1 lg:order-2 space-y-6 text-center lg:text-left">
+                     <div className={cn("order-1 lg:order-2 space-y-6 text-center lg:text-left transition-all duration-1000 ease-in-out", isVisible ? "translate-x-0 opacity-100" : "translate-x-10 opacity-0")}>
                         <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary">
                             Notre Projet : Promouvoir le Journalisme d’Excellence
                         </h2>

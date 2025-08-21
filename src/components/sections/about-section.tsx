@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { CheckCircle } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { cn } from "@/lib/utils";
 
 const features = [
     { name: "Informer", description: "Informer et avoir le droit à la libre expression sont les piliers d'une société africaine prospère et équitable." },
@@ -11,11 +13,42 @@ const features = [
 ];
 
 export default function AboutSection() {
+    const [isVisible, setIsVisible] = useState(false);
+    const sectionRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    setIsVisible(true);
+                    observer.unobserve(entry.target);
+                }
+            },
+            {
+                threshold: 0.1,
+            }
+        );
+
+        if (sectionRef.current) {
+            observer.observe(sectionRef.current);
+        }
+
+        return () => {
+            if (sectionRef.current) {
+                observer.unobserve(sectionRef.current);
+            }
+        };
+    }, []);
+
     return (
-        <section id="apropos" className="py-20 sm:py-32">
+        <section
+            id="apropos"
+            ref={sectionRef}
+            className={cn("py-20 sm:py-32 transition-opacity duration-1000 ease-in", isVisible ? "opacity-100" : "opacity-0")}
+        >
             <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-                    <div className="space-y-6">
+                    <div className={cn("space-y-6 transition-all duration-1000 ease-in-out", isVisible ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0")}>
                         <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary">
                             La Fondation Internationale Babou Paulin BAMOUNI
                         </h2>
@@ -33,7 +66,7 @@ export default function AboutSection() {
                            Rejoignez notre mission
                         </Button>
                     </div>
-                    <div className="space-y-8">
+                    <div className={cn("space-y-8 transition-all duration-1000 ease-in-out delay-300", isVisible ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0")}>
                         <div className="relative aspect-video rounded-lg overflow-hidden shadow-xl">
                             <Image
                                 src="https://placehold.co/600x400.png"

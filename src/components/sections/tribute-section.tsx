@@ -18,7 +18,9 @@ import {
 } from '@/components/ui/form';
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Quote } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { cn } from '@/lib/utils';
+
 
 const tributeSchema = z.object({
   name: z.string().min(2, { message: 'Le nom doit contenir au moins 2 caractères.' }),
@@ -35,6 +37,9 @@ const sampleTributes = [
 
 export default function TributeSection() {
   const { toast } = useToast();
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef<HTMLDivElement>(null);
+  
   const form = useForm<TributeFormValues>({
     resolver: zodResolver(tributeSchema),
     defaultValues: {
@@ -42,6 +47,30 @@ export default function TributeSection() {
       message: '',
     },
   });
+
+   useEffect(() => {
+    const observer = new IntersectionObserver(
+        ([entry]) => {
+            if (entry.isIntersecting) {
+                setIsVisible(true);
+                observer.unobserve(entry.target);
+            }
+        },
+        {
+            threshold: 0.1,
+        }
+    );
+
+    if (sectionRef.current) {
+        observer.observe(sectionRef.current);
+    }
+
+    return () => {
+        if (sectionRef.current) {
+            observer.unobserve(sectionRef.current);
+        }
+    };
+  }, []);
 
   const onSubmit = async (data: TributeFormValues) => {
     const result = await submitTribute(data);
@@ -61,9 +90,9 @@ export default function TributeSection() {
   };
 
   return (
-    <section id="hommages" className="py-20 sm:py-32">
+    <section id="hommages" ref={sectionRef} className={cn("py-20 sm:py-32 transition-opacity duration-1000 ease-in", isVisible ? "opacity-100" : "opacity-0")}>
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
+        <div className={cn("text-center mb-16 transition-all duration-1000 ease-in-out", isVisible ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0")}>
           <h2 className="font-headline text-4xl md:text-5xl font-bold text-primary">Livre d'Or</h2>
           <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
             Laissez un message en hommage à sa mémoire.
@@ -71,7 +100,7 @@ export default function TributeSection() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-            <div>
+            <div className={cn("transition-all duration-1000 ease-in-out", isVisible ? "translate-x-0 opacity-100" : "-translate-x-10 opacity-0")}>
                 <h3 className="font-headline text-3xl font-bold text-primary mb-8">Derniers hommages</h3>
                 <div className="space-y-6">
                     {sampleTributes.map((tribute, index) => (
@@ -89,7 +118,7 @@ export default function TributeSection() {
                     ))}
                 </div>
             </div>
-            <Card className="p-8 shadow-lg">
+            <Card className={cn("p-8 shadow-lg transition-all duration-1000 ease-in-out delay-300", isVisible ? "translate-x-0 opacity-100" : "translate-x-10 opacity-0")}>
                 <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                     <FormField
