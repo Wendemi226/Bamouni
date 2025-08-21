@@ -30,11 +30,11 @@ export default function Footer() {
           <div>
             <h3 className="font-headline text-lg font-bold text-primary mb-4">Liens Rapides</h3>
             <ul className="space-y-2 text-sm">
-                <li><Link href="#accueil" className="hover:text-primary">Accueil</Link></li>
-                <li><Link href="#apropos" className="hover:text-primary">La Fondation</Link></li>
-                <li><Link href="#biographie" className="hover:text-primary">Biographie</Link></li>
-                <li><Link href="#articles" className="hover:text-primary">Articles</Link></li>
-                <li><Link href="#hommages" className="hover:text-primary">Livre d'Or</Link></li>
+                <li><Link href="/" className="hover:text-primary">Accueil</Link></li>
+                <li><Link href="/fondation" className="hover:text-primary">La Fondation</Link></li>
+                <li><Link href="/biographie" className="hover:text-primary">Biographie</Link></li>
+                <li><Link href="/actualites" className="hover:text-primary">Actualités</Link></li>
+                <li><Link href="/livre-d-or" className="hover:text-primary">Livre d'Or</Link></li>
             </ul>
           </div>
            <div>

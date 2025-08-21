@@ -14,7 +14,7 @@ export default function HeroSection() {
     <section id="accueil" className="relative w-full h-[80vh] min-h-[500px] md:h-screen text-white overflow-hidden">
       <div className="relative h-full w-full">
         <Image
-          src="/hero-background.jpeg"
+          src="https://firebasestorage.googleapis.com/v0/b/test-project-1-29958.appspot.com/o/6ed35a4f-561b-4299-97d8-19f6a27e7428?alt=media&token=d146c26b-1663-4428-a28a-534d7d10e524"
           alt="Portrait de Babou Paulin BAMOUNI"
           fill
           className="object-cover"

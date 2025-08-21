@@ -8,13 +8,13 @@ import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetHeader } from '@/co
 import { cn } from '@/lib/utils';
 
 const navItems = [
-  { href: '#accueil', label: 'Accueil' },
-  { href: '#apropos', label: 'La Fondation' },
-  { href: '#biographie', label: 'Biographie' },
-  { href: '#projet', label: 'Notre Projet' },
-  { href: '#galerie', label: 'Galerie' },
-  { href: '#articles', label: 'Actualités' },
-  { href: '#hommages', label: 'Livre d\'Or' },
+  { href: '/', label: 'Accueil' },
+  { href: '/fondation', label: 'La Fondation' },
+  { href: '/biographie', label: 'Biographie' },
+  { href: '/projet', label: 'Notre Projet' },
+  { href: '/galerie', label: 'Galerie' },
+  { href: '/actualites', label: 'Actualités' },
+  { href: '/livre-d-or', label: 'Livre d\'Or' },
 ];
 
 export default function Header() {
@@ -23,7 +23,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link href="#accueil" className="flex items-center space-x-2">
+        <Link href="/" className="flex items-center space-x-2">
           <span className="font-headline text-2xl font-bold text-primary">Mémoire Vivante</span>
         </Link>
         <nav className="hidden lg:flex">
@@ -54,7 +54,7 @@ export default function Header() {
                 </SheetHeader>
               <div className="flex h-full flex-col">
                 <div className="flex items-center justify-between border-b pb-4">
-                   <Link href="#accueil" onClick={() => setIsMobileMenuOpen(false)}>
+                   <Link href="/" onClick={() => setIsMobileMenuOpen(false)}>
                     <span className="font-headline text-xl font-bold text-primary">Mémoire Vivante</span>
                    </Link>
                   <Button variant="ghost" size="icon" onClick={() => setIsMobileMenuOpen(false)}>

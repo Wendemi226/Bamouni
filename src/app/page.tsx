@@ -4,13 +4,7 @@ import { useState, useEffect } from 'react';
 import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
 import HeroSection from '@/components/sections/hero-section';
-import TimelineSection from '@/components/sections/timeline-section';
-import GallerySection from '@/components/sections/gallery-section';
-import ArticlesSection from '@/components/sections/articles-section';
-import TributeSection from '@/components/sections/tribute-section';
 import LoadingAnimation from '@/components/loading-animation';
-import AboutSection from '@/components/sections/about-section';
-import FoundationProjectSection from '@/components/sections/foundation-project-section';
 
 export default function Home() {
   const [loading, setLoading] = useState(true);
@@ -33,12 +27,6 @@ export default function Home() {
       <Header />
       <main className="flex-1">
         <HeroSection />
-        <AboutSection />
-        <TimelineSection />
-        <FoundationProjectSection />
-        <GallerySection />
-        <ArticlesSection />
-        <TributeSection />
       </main>
       <Footer />
     </div>
